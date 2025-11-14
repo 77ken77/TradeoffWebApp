@@ -1,0 +1,272 @@
+/* Tables full width */
+#constraints-table,
+#designs-table,
+#results-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top !important;
+  word-break: break-word;
+}
+.constraint-label {
+  font-weight: bold;
+}
+.form-control, .form-select {
+  width: 100%;
+  box-sizing: border-box;
+}
+.mt-3 { margin-top: 1rem; }
+.mt-4 { margin-top: 1.5rem; }
+
+/* Always show table borders, even after JS updates */
+.table-bordered, .table-bordered th, .table-bordered td {
+  border: 1px solid #dee2e6 !important;
+}
+
+/* Align all columns to the top in Bootstrap rows */
+.row.align-items-start { align-items: flex-start !important; }
+
+/* Remove centering from smaller tables */
+#summary-constraints-table, #constraints-table {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Force all design value cells and item tables to fill row height and align to top */
+.design-value-cell, .item-table {
+  min-width: 320px;
+  height: 100%;
+  vertical-align: top !important;
+  overflow: auto;
+}
+
+/* For the design values table, use fixed layout for consistent column heights */
+#designs-table {
+  table-layout: auto;
+}
+#designs-table th, #designs-table td {
+  min-width: 220px;
+}
+
+/* DARK MODE STYLES */
+body.dark-mode {
+  background: #181a1b !important;
+  color: #e0e0e0 !important;
+}
+body.dark-mode .container, body.dark-mode .container-fluid {
+  background: #181a1b !important;
+}
+body.dark-mode table, body.dark-mode .table {
+  background: #23272b !important;
+  color: #e0e0e0 !important;
+}
+body.dark-mode th, body.dark-mode td {
+  background: #23272b !important;
+  color: #e0e0e0 !important;
+  border-color: #444 !important;
+}
+body.dark-mode .form-control, body.dark-mode .form-select {
+  background: #23272b !important;
+  color: #e0e0e0 !important;
+  border-color: #444 !important;
+}
+body.dark-mode .form-control:focus, body.dark-mode .form-select:focus {
+  background: #23272b !important;
+  color: #fff !important;
+  border-color: #888 !important;
+}
+body.dark-mode .btn-primary {
+  background: #375a7f !important;
+  border-color: #375a7f !important;
+}
+body.dark-mode .btn-outline-secondary {
+  color: #e0e0e0 !important;
+  border-color: #888 !important;
+}
+body.dark-mode .btn-outline-secondary:hover {
+  background: #23272b !important;
+  color: #fff !important;
+}
+body.dark-mode .table-bordered, body.dark-mode .table-bordered th, body.dark-mode .table-bordered td {
+  border-color: #444 !important;
+}
+body.dark-mode .card,
+body.dark-mode .card-body {
+  background: #23272b !important;
+  color: #e0e0e0 !important;
+  border-color: #444 !important;
+}
+body.dark-mode .card {
+  box-shadow: 0 2px 8px #0006 !important;
+}
+body.dark-mode .card-body {
+  background: inherit !important;
+  color: inherit !important;
+}
+
+/* Highlight duplicate item rows and inputs (light mode) */
+tr.duplicate-item-row, .item-name.duplicate-item, .item-value.duplicate-item, .item-qty.duplicate-item {
+  /* JS sets background-color inline, but ensure border for contrast */
+  border: 2px solid #333 !important;
+}
+
+/* Highlight duplicate item rows and inputs (dark mode) */
+body.dark-mode tr.duplicate-item-row, 
+body.dark-mode .item-name.duplicate-item, 
+body.dark-mode .item-value.duplicate-item, 
+body.dark-mode .item-qty.duplicate-item {
+  border: 2px solid #fff !important;
+  /* JS sets background-color inline, but border ensures visibility */
+}
+
+/* Make the main container full width and reduce side margins */
+.container, .container-fluid {
+  max-width: 100% !important;
+  padding-left: 12px !important;
+  padding-right: 12px !important;
+}
+
+body, html {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+main.container {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  width: 100vw !important;
+  min-width: 0 !important;
+}
+
+/* Remove card centering and add left bias */
+.card {
+  margin-left: 0 !important;
+}
+
+/* Make Delete and Copy columns fit their buttons, but keep buttons fully visible and clickable */
+.item-table th:nth-child(5), .item-table th:nth-child(6),
+.item-table td:nth-child(5), .item-table td:nth-child(6) {
+  width: 1%;
+  min-width: 70px !important;
+  max-width: 90px !important;
+  padding-left: 0.1rem !important;
+  padding-right: 0.1rem !important;
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+}
+.item-table .delete-item-btn, .item-table .copy-item-btn {
+  min-width: 65px;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 4px;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.item-table .delete-item-btn {
+  background: #a83232 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 4px;
+  font-weight: bold;
+  padding: 2px 8px;
+  transition: background 0.2s;
+}
+.item-table .delete-item-btn:hover, .item-table .delete-item-btn:focus {
+  background: #ff4444 !important;
+  color: #fff !important;
+}
+
+.item-table .copy-item-btn {
+  background: #444 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 4px;
+  font-weight: bold;
+  padding: 2px 8px;
+  transition: background 0.2s;
+}
+.item-table .copy-item-btn:hover, .item-table .copy-item-btn:focus {
+  background: #888 !important;
+  color: #fff !important;
+}
+
+/* Remove table-layout: fixed if set anywhere for item-table */
+.item-table {
+  table-layout: auto !important;
+}
+
+/* Adjust Value and Item Name columns: Value wider, Item Name narrower */
+.item-table th:nth-child(1), .item-table td:nth-child(1) { /* Item Name */
+  width: 140px !important;
+  min-width: 100px !important;
+  max-width: 180px !important;
+}
+.item-table th:nth-child(2), .item-table td:nth-child(2) { /* Value */
+  width: 120px !important;
+  min-width: 100px !important;
+  max-width: 160px !important;
+  text-align: center !important;
+}
+.item-table th:nth-child(3), .item-table td:nth-child(3) { /* QTY */
+  width: 55px !important;
+  min-width: 40px !important;
+  max-width: 65px !important;
+  text-align: center !important;
+}
+.item-table th:nth-child(4), .item-table td:nth-child(4) { /* Total Value */
+  width: 90px !important;
+  min-width: 70px !important;
+  max-width: 100px !important;
+  text-align: center !important;
+}
+.item-table input.item-value,
+.item-table input.item-qty {
+  max-width: 100%;
+  width: 100%;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+  text-align: center;
+}
+
+/* Highlight winning and losing designs in the results table */
+.result-win {
+  background: #1e5631 !important;
+  color: #fff !important;
+  font-weight: bold;
+}
+.result-lose {
+  background: #a83232 !important;
+  color: #fff !important;
+  font-weight: bold;
+}
+body.dark-mode .result-win {
+  background: transparent !important;
+  color: #6fff6f !important;
+  font-weight: bold;
+}
+body.dark-mode .result-lose {
+  background: transparent !important;
+  color: #ff6f6f !important;
+  font-weight: bold;
+}
+
+/* Gradient for mid results: background will be set inline via JS */
+.result-mid {
+  background: #ffaa00 !important ; /* The variable */
+  color: #000000 !important;
+  font-weight: bold;
+  /* background will be set inline for each cell */
+}
+body.dark-mode .result-mid {
+  background: transparent !important;
+  color: #ffaa00 !important; /* The variable */
+  font-weight: bold;
+  /* background will be set inline for each cell */
+}
